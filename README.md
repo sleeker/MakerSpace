@@ -13,8 +13,9 @@ Ask Antigravity in this workspace to start a new Design (for example: *"Start a 
    - `cad/assembled.scad` → `renders/assembled.png` (Assembled model)
    - `cad/exploded.scad` → `renders/exploded.png` (Exploded view)
    - `cad/flat_layout.scad` → `renders/flat_layout.png` (All parts laid flat)
-5. **Sync the new project** with a private GitHub repository of the same name (`sleeker/<DesignName>`).
-6. **Automatically maintain the `workshop` wiki & catalogs** (`wiki/`, `machines/`, `workshop-skills/`, `suppliers/`, `services/`, `materials/`) from conversations in either `MakerSpace` or the Design project itself.
+5. **Generate a complete Bill of Materials (`BOM.md`)** derived from the OpenSCAD models (3D prints, CNC sheet cuts, third-party parts, and purchased hardware/fasteners with preferred workshop suppliers).
+6. **Sync the new project** with a private GitHub repository of the same name (`sleeker/<DesignName>`).
+7. **Automatically maintain the `workshop` wiki & catalogs** (`wiki/`, `machines/`, `workshop-skills/`, `suppliers/`, `services/`, `materials/`) from conversations in either `MakerSpace` or the Design project itself.
 
 ## Helper Scripts
 

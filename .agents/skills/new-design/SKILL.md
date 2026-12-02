@@ -67,9 +67,17 @@ Verify:
 - Zero OpenSCAD errors or failed assertions (`--hardwarnings`).
 - `renders/assembled.png`, `renders/exploded.png`, and `renders/flat_layout.png` exist and are non-empty. Inspect them (e.g., via `read_file`) to visually verify geometry, framing, exploded spacing, and flat layout!
 - `exports/stl/*.stl` and `exports/dxf/*.dxf` are generated for all printable/CNC parts.
-- `README.md` embeds all three static pictures, and `BOM.md` lists 3D prints, CNC cuts, third-party fabricated parts, and fasteners/suppliers.
+- `README.md` embeds all three static pictures.
 
-## Step 5: Update Workshop Wiki & Catalogs + Push to GitHub
+## Step 5: Generate the Bill of Materials (`BOM.md`)
+
+Once the OpenSCAD models and exports are finalized, generate a complete `BOM.md` in `/home/stark/Projects/<DesignName>/BOM.md` directly from the `.scad` parameters and part list (replacing all starter `TBD` rows):
+- **3D Printed Parts (Bambu Lab A1)**: part name, `exports/stl/<part>.stl` link, quantity, recommended filament (PLA/PETG/TPU), layer height/walls/infill, and orientation notes.
+- **CNC Sheet Parts (LowRider v4 CNC)**: panel name, `exports/dxf/<panel>.dxf` link, quantity, stock material & nominal thickness, `X × Y` dimensions (`mm`), target endmill (`6.35 mm` / `3.175 mm`), and sheet count (`1200 × 2400 mm`).
+- **Third-Party Fabricated Parts** *(when used)*: part name, DXF/file link, material & thickness, and service provider from `workshop/services/`.
+- **Purchased Hardware, Fasteners & Components**: bolts, nuts, heat-set inserts, bearings, wood screws, extrusions, electronics, and finishes with exact quantities and preferred suppliers from `workshop/suppliers/`.
+
+## Step 6: Update Workshop Wiki & Catalogs + Push to GitHub
 
 1. Create or update `/home/stark/Projects/<DesignName>/workshop/wiki/projects/<design-slug>.md` with the design overview, key parameters, machine allocation, and any lessons learned.
 2. If any reusable topic knowledge, new skills, suppliers, machines, services, or tolerances came up, update the corresponding files in `workshop/` and `workshop/wiki/README.md` + `workshop/wiki/log.md`.

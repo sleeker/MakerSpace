@@ -26,9 +26,17 @@ Whenever the user asks to start a new **Design** (providing a Design name and an
    Keep shared dimensions/parameters in `cad/params.scad` and modular parts in `cad/parts/` (or `cad/print_*.scad` / `cad/cnc_*.scad`) so all three views stay 100% in sync with manufacturing exports.
    - Run `./scripts/render-views.sh` inside `/home/stark/Projects/<DesignName>` to render all three PNGs and verify zero OpenSCAD errors/warnings.
    - Run `./scripts/export-cad.sh` to generate manufacturing `.stl` (`exports/stl/`) and `.dxf` (`exports/dxf/`) files.
-   - Embed all three static PNGs in the project's `README.md` and keep `BOM.md` up to date.
+   - Embed all three static PNGs in the project's `README.md`.
 
-4. **Keep the New Project Synced with GitHub**:
+4. **Generate the Bill of Materials (`BOM.md`)**:
+   - Immediately after the OpenSCAD models are created (and whenever parts or parameters change), generate a complete, accurate `BOM.md` derived directly from the `.scad` models (no `TBD` placeholders).
+   - Include:
+     - **3D Printed Parts (Bambu Lab A1)**: part name, STL path, quantity, filament (PLA/PETG/TPU), print settings & orientation.
+     - **CNC Sheet Parts (LowRider v4 CNC)**: panel name, DXF path, quantity, stock material & thickness, `X × Y` dimensions, endmill (`6.35 mm` / `3.175 mm`), and sheet count.
+     - **Third-Party Fabricated Parts** (if applicable, e.g. Action Laser Cutting from `workshop/services/`).
+     - **Purchased Hardware, Fasteners & Electronics**: item, spec/size, quantity, and preferred supplier from `workshop/suppliers/` (Bunnings, PLE, MSY, etc.).
+
+5. **Keep the New Project Synced with GitHub**:
    - Commit the generated OpenSCAD models, renders, exports, `BOM.md`, and `README.md` in `/home/stark/Projects/<DesignName>` and push to `origin/main`.
 
 ---

@@ -25,10 +25,11 @@ Every design in this repository MUST maintain both OpenSCAD source files and up-
 2. **Exploded View**: `cad/exploded.scad` → `renders/exploded.png`
 3. **All Parts Laid Flat**: `cad/flat_layout.scad` → `renders/flat_layout.png`
 
-After editing any `.scad` file:
+After creating or editing any `.scad` file:
 - Run `./scripts/render-views.sh` to regenerate all three static PNGs with `--hardwarnings` verification.
 - Run `./scripts/export-cad.sh` to regenerate `exports/stl/*.stl` and `exports/dxf/*.dxf`.
-- Keep `README.md` (embedding all three renders) and `BOM.md` up to date.
+- Generate/update **`BOM.md`** directly from the OpenSCAD models so it always contains a complete, accurate Bill of Materials (3D printed parts with STL links & print settings, CNC sheet parts with DXF links/dimensions/endmill/sheet count, third-party fabricated parts if any, and purchased hardware/fasteners/components with quantities and preferred suppliers from `workshop/suppliers/`).
+- Keep `README.md` (embedding all three renders) up to date.
 
 ---
 
