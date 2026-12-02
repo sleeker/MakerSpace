@@ -1,0 +1,87 @@
+---
+name: new-design
+description: >-
+  Scaffold and build a new physical Design project in /home/stark/Projects/<DesignName>
+  with the workshop git submodule, parametric OpenSCAD build environment, three required
+  models and static PNG renders (assembled, exploded, flat-laid), STL/DXF exports,
+  private GitHub repository sync, and automatic workshop wiki/catalog updates.
+  Activate whenever the user asks to start a new Design or build project.
+---
+
+# Start a New Design Project
+
+Follow this end-to-end procedure whenever the user asks to start a new Design in `MakerSpace`.
+
+## Step 1: Scaffold the Project & Private GitHub Repo
+
+Run the scaffold script from `/home/stark/Projects/MakerSpace`:
+
+```bash
+./scripts/new-design.sh "<DesignName>"
+```
+
+*(Pass `--public` only if the user explicitly asks for a public GitHub repo; default is `--private`.)*
+
+This creates `/home/stark/Projects/<DesignName>` with:
+- Git initialized on `main`
+- `workshop/` added as a git submodule (`https://github.com/sleeker/workshop.git`, checked out on `main`)
+- Project `AGENTS.md` (workshop constraints, 3-model OpenSCAD + PNG rule, automatic wiki/catalog updates, GitHub sync)
+- `.agents/skills.json` pointing to `workshop/skills`
+- `scripts/export-cad.sh`, `scripts/render-views.sh`, `scripts/sync-workshop.sh`
+- `cad/`, `renders/`, `exports/stl/`, `exports/dxf/`, `BOM.md`, `README.md`
+- A synced private GitHub repository (`sleeker/<repo-name>`) pushed on `main`
+
+## Step 2: Consult the Workshop Knowledge Base First
+
+Before writing OpenSCAD code, read the relevant files inside `/home/stark/Projects/<DesignName>/workshop/`:
+- `machines/bambu-lab-a1.md` (`256 × 256 × 256 mm` FDM)
+- `machines/lowrider-v4-cnc.md` (`1200 × 2400 mm` CNC sheet)
+- `materials/reference-tolerances.md`
+- `workshop-skills/README.md`, `services/`, `suppliers/`
+- `wiki/README.md` and any relevant `wiki/topics/` or `wiki/projects/` pages
+
+## Step 3: Build the OpenSCAD Environment & Three Required Models
+
+In `/home/stark/Projects/<DesignName>/cad/`:
+
+1. **`cad/params.scad`**: Centralize all user-facing dimensions, `sheet_thickness`, `joint_clearance`, `print_clearance`, fastener sizes, and colors. Import `../workshop/scad-libs/workshop.scad`.
+2. **Part modules** (`cad/parts.scad` or individual `cad/print_<part>.scad` & `cad/cnc_<part>.scad`):
+   - Import `../workshop/scad-libs/fasteners.scad` and `../workshop/scad-libs/cnc_helpers.scad` as needed.
+   - Include dogbone/T-bone corner reliefs on all internal CNC joinery.
+   - Call `assert_fits_bambu_a1([x, y, z], "name")` or `assert_fits_lowrider_v4([x, y, z], "name")` on every fabricated part.
+3. **Three Required View Models**:
+   - **`cad/assembled.scad`**: Full assembled design in its working orientation with distinct, readable part colors.
+   - **`cad/exploded.scad`**: Exploded assembly view separating parts cleanly along assembly axes so every joint, tab, and fastener relationship is clear.
+   - **`cad/flat_layout.scad`**: All fabricated parts laid flat on the XY plane (`z = 0`), clearly spaced/nested for CNC cutting and/or 3D printing inspection.
+
+## Step 4: Render Static Pictures & Export Manufacturing Files
+
+Run from `/home/stark/Projects/<DesignName>`:
+
+```bash
+./scripts/render-views.sh
+./scripts/export-cad.sh
+```
+
+Verify:
+- Zero OpenSCAD errors or failed assertions (`--hardwarnings`).
+- `renders/assembled.png`, `renders/exploded.png`, and `renders/flat_layout.png` exist and are non-empty. Inspect them (e.g., via `read_file`) to visually verify geometry, framing, exploded spacing, and flat layout!
+- `exports/stl/*.stl` and `exports/dxf/*.dxf` are generated for all printable/CNC parts.
+- `README.md` embeds all three static pictures, and `BOM.md` lists 3D prints, CNC cuts, third-party fabricated parts, and fasteners/suppliers.
+
+## Step 5: Update Workshop Wiki & Catalogs + Push to GitHub
+
+1. Create or update `/home/stark/Projects/<DesignName>/workshop/wiki/projects/<design-slug>.md` with the design overview, key parameters, machine allocation, and any lessons learned.
+2. If any reusable topic knowledge, new skills, suppliers, machines, services, or tolerances came up, update the corresponding files in `workshop/` and `workshop/wiki/README.md` + `workshop/wiki/log.md`.
+3. Sync the `workshop` submodule:
+   ```bash
+   cd /home/stark/Projects/<DesignName>
+   ./scripts/sync-workshop.sh "Add <DesignName> project notes to workshop wiki"
+   ```
+4. Commit and push the Design project to GitHub:
+   ```bash
+   git add -A
+   git commit -m "Initial <DesignName> OpenSCAD models, renders, exports, and BOM"
+   git push
+   ```
+5. Also pull the latest `workshop` commit into `/home/stark/Projects/MakerSpace` (`git -C /home/stark/Projects/MakerSpace/workshop pull --ff-only`) so `MakerSpace` stays current.
