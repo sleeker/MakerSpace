@@ -8,9 +8,9 @@ This workspace (`MakerSpace`) is the hub for starting new physical Design projec
 
 Whenever the user asks to start a new **Design** (providing a Design name and any design instructions):
 
-1. **Bootstrap the Sibling Project & GitHub Repo**:
+1. **Bootstrap the Local Sibling Project**:
    - Run `./scripts/new-design.sh "<DesignName>"` from `/home/stark/Projects/MakerSpace`.
-   - This creates `/home/stark/Projects/<DesignName>`, initializes Git on `main`, attaches `https://github.com/sleeker/workshop.git` as the `workshop` submodule (checked out on `main`), installs the project's `AGENTS.md`, `.agents/skills.json`, OpenSCAD build/export/render scripts, and creates + pushes a **private** GitHub repository of the same name under the authenticated GitHub account (`sleeker`).
+   - This creates `/home/stark/Projects/<DesignName>` locally, initializes Git on `main`, attaches `https://github.com/sleeker/workshop.git` as the `workshop` submodule (checked out on `main`), and installs the project's `AGENTS.md`, `.agents/skills.json`, and OpenSCAD build/export/render/publish scripts.
    - Load and follow the `new-design` skill (`.agents/skills/new-design/SKILL.md`) and `workshop-cad` skill (`workshop/skills/workshop-cad/SKILL.md`) for full build details.
 
 2. **Consult Workshop Specs & Wiki Before Designing**:
@@ -36,8 +36,9 @@ Whenever the user asks to start a new **Design** (providing a Design name and an
      - **Third-Party Fabricated Parts** (if applicable, e.g. Action Laser Cutting from `workshop/services/`).
      - **Purchased Hardware, Fasteners & Electronics**: item, spec/size, quantity, and preferred supplier from `workshop/suppliers/` (Bunnings, PLE, MSY, etc.).
 
-5. **Keep the New Project Synced with GitHub**:
-   - Commit the generated OpenSCAD models, renders, exports, `BOM.md`, and `README.md` in `/home/stark/Projects/<DesignName>` and push to `origin/main`.
+5. **Upload the Completed Local Project to GitHub (Final Step)**:
+   - Once the local project, OpenSCAD models, three static PNG renders, STL/DXF exports, `BOM.md`, `README.md`, and any `workshop` wiki/catalog updates are complete, run `./scripts/publish-github.sh` inside `/home/stark/Projects/<DesignName>`.
+   - This commits the completed project, creates the **private** GitHub repository (`sleeker/<DesignName>`) if it doesn't exist yet, and uploads/pushes `main` to `origin/main` (pass `--public` only if the user asks for a public repo).
 
 ---
 

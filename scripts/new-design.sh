@@ -3,17 +3,17 @@
 # new-design.sh — Bootstrap a new MakerSpace Design project in ~/Projects
 #
 # Usage:
-#   ./scripts/new-design.sh "<DesignName>" [--public] [--no-github]
+#   ./scripts/new-design.sh "<DesignName>" [--public] [--push-now]
 #
 # What it does:
-#   1. Creates /home/stark/Projects/<DesignName>
+#   1. Creates /home/stark/Projects/<DesignName> locally
 #   2. Initializes Git on 'main'
 #   3. Adds https://github.com/sleeker/workshop.git as submodule 'workshop' (on 'main')
-#   4. Installs project AGENTS.md, .agents/skills.json, export/render/sync scripts
+#   4. Installs project AGENTS.md, .agents/skills.json, export/render/sync/publish scripts
 #   5. Creates starter OpenSCAD files for all 3 required views:
 #        cad/params.scad, cad/assembled.scad, cad/exploded.scad, cad/flat_layout.scad
 #   6. Creates starter BOM.md, README.md, .gitignore, .antigravityignore
-#   7. Makes initial commit and creates + pushes a private GitHub repo of the same name
+#   7. Makes initial local commit (upload to GitHub at the end via ./scripts/publish-github.sh)
 # ============================================================================
 set -euo pipefail
 
@@ -23,16 +23,17 @@ PROJECTS_ROOT="$(cd "$MAKERSPACE_DIR/.." && pwd)"
 WORKSHOP_URL="https://github.com/sleeker/workshop.git"
 
 VISIBILITY="--private"
-SYNC_GITHUB=1
+SYNC_GITHUB=0
 DESIGN_NAME=""
 
 for arg in "$@"; do
   case "$arg" in
     --public)    VISIBILITY="--public" ;;
     --private)   VISIBILITY="--private" ;;
+    --push-now)  SYNC_GITHUB=1 ;;
     --no-github) SYNC_GITHUB=0 ;;
     -h|--help)
-      echo "Usage: $0 \"<DesignName>\" [--public] [--no-github]"
+      echo "Usage: $0 \"<DesignName>\" [--public] [--push-now]"
       exit 0
       ;;
     *)
@@ -81,11 +82,12 @@ cat << 'EOF' > .agents/skills.json
 }
 EOF
 
-# Install CAD export, view render, and workshop sync scripts
+# Install CAD export, view render, workshop sync, and GitHub publish scripts
 cp workshop/templates/export-cad.sh scripts/export-cad.sh
 cp "$MAKERSPACE_DIR/templates/render-views.sh" scripts/render-views.sh
 cp "$MAKERSPACE_DIR/scripts/sync-workshop.sh" scripts/sync-workshop.sh
-chmod +x scripts/export-cad.sh scripts/render-views.sh scripts/sync-workshop.sh
+cp "$MAKERSPACE_DIR/scripts/publish-github.sh" scripts/publish-github.sh
+chmod +x scripts/export-cad.sh scripts/render-views.sh scripts/sync-workshop.sh scripts/publish-github.sh
 
 # .gitignore & .antigravityignore
 cat << 'EOF' > .gitignore
@@ -206,6 +208,9 @@ Parametric OpenSCAD hardware design built with the shared [\`workshop\`](https:/
 
 # Sync any workshop wiki/catalog updates back to origin/main
 ./scripts/sync-workshop.sh "Update workshop wiki from $DESIGN_NAME"
+
+# Create (if needed) and upload this project to GitHub
+./scripts/publish-github.sh
 \`\`\`
 
 See [BOM.md](BOM.md) for the Bill of Materials and cut/print list.

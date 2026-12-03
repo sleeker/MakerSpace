@@ -12,7 +12,7 @@ description: >-
 
 Follow this end-to-end procedure whenever the user asks to start a new Design in `MakerSpace`.
 
-## Step 1: Scaffold the Project & Private GitHub Repo
+## Step 1: Scaffold the Local Project
 
 Run the scaffold script from `/home/stark/Projects/MakerSpace`:
 
@@ -20,16 +20,13 @@ Run the scaffold script from `/home/stark/Projects/MakerSpace`:
 ./scripts/new-design.sh "<DesignName>"
 ```
 
-*(Pass `--public` only if the user explicitly asks for a public GitHub repo; default is `--private`.)*
-
-This creates `/home/stark/Projects/<DesignName>` with:
+This creates `/home/stark/Projects/<DesignName>` locally with:
 - Git initialized on `main`
 - `workshop/` added as a git submodule (`https://github.com/sleeker/workshop.git`, checked out on `main`)
-- Project `AGENTS.md` (workshop constraints, 3-model OpenSCAD + PNG rule, automatic wiki/catalog updates, GitHub sync)
+- Project `AGENTS.md` (workshop constraints, 3-model OpenSCAD + PNG rule, BOM generation, automatic wiki/catalog updates, GitHub upload/sync)
 - `.agents/skills.json` pointing to `workshop/skills`
-- `scripts/export-cad.sh`, `scripts/render-views.sh`, `scripts/sync-workshop.sh`
+- `scripts/export-cad.sh`, `scripts/render-views.sh`, `scripts/sync-workshop.sh`, `scripts/publish-github.sh`
 - `cad/`, `renders/`, `exports/stl/`, `exports/dxf/`, `BOM.md`, `README.md`
-- A synced private GitHub repository (`sleeker/<repo-name>`) pushed on `main`
 
 ## Step 2: Consult the Workshop Knowledge Base First
 
@@ -77,7 +74,7 @@ Once the OpenSCAD models and exports are finalized, generate a complete `BOM.md`
 - **Third-Party Fabricated Parts** *(when used)*: part name, DXF/file link, material & thickness, and service provider from `workshop/services/`.
 - **Purchased Hardware, Fasteners & Components**: bolts, nuts, heat-set inserts, bearings, wood screws, extrusions, electronics, and finishes with exact quantities and preferred suppliers from `workshop/suppliers/`.
 
-## Step 6: Update Workshop Wiki & Catalogs + Push to GitHub
+## Step 6: Update Workshop Wiki & Catalogs + Upload Project to GitHub
 
 1. Create or update `/home/stark/Projects/<DesignName>/workshop/wiki/projects/<design-slug>.md` with the design overview, key parameters, machine allocation, and any lessons learned.
 2. If any reusable topic knowledge, new skills, suppliers, machines, services, or tolerances came up, update the corresponding files in `workshop/` and `workshop/wiki/README.md` + `workshop/wiki/log.md`.
@@ -86,10 +83,9 @@ Once the OpenSCAD models and exports are finalized, generate a complete `BOM.md`
    cd /home/stark/Projects/<DesignName>
    ./scripts/sync-workshop.sh "Add <DesignName> project notes to workshop wiki"
    ```
-4. Commit and push the Design project to GitHub:
+4. **Upload the completed local project to GitHub** (creates the private `sleeker/<repo-name>` repo if not yet created, commits all files, and pushes `main` — pass `--public` only if requested):
    ```bash
-   git add -A
-   git commit -m "Initial <DesignName> OpenSCAD models, renders, exports, and BOM"
-   git push
+   cd /home/stark/Projects/<DesignName>
+   ./scripts/publish-github.sh "Initial <DesignName> OpenSCAD models, renders, exports, and BOM"
    ```
 5. Also pull the latest `workshop` commit into `/home/stark/Projects/MakerSpace` (`git -C /home/stark/Projects/MakerSpace/workshop pull --ff-only`) so `MakerSpace` stays current.

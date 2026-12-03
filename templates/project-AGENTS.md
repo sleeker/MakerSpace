@@ -54,6 +54,6 @@ Whenever a chat uncovers reusable design lessons, real-world measured dimensions
 
 ---
 
-## 4. GitHub Sync
+## 4. Upload & Sync with GitHub
 
-Keep this project synced with its GitHub repository (`origin/main`). After meaningful design iterations, render updates, or submodule syncs, commit and push changes to `origin/main`.
+Keep this project uploaded and synced with its GitHub repository (`origin/main`). After initial local creation or any meaningful design iterations, render/BOM updates, or submodule syncs, run `./scripts/publish-github.sh "<short summary>"` to create the private GitHub repository (if not yet created) and push `main` to `origin/main`.
